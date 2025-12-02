@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html>
+    
+    <body>
+        <div th:if="${errorClave}" class="mensaje-flotante">
+            <span th:text="${errorClave}"></span>
+        </div>
+        <h1>Registrarse o <a th:href="@{/login}">Iniciar Sesión</a></h1>
+        <h2 th:text="${usuario.idUsuario ==0}? 'Nuevo Usuario' : 'Editar Usuario'"></h2>
+        <h1 th:text='${usuario.idUsuario}'></h1>
+        <form th:action="@{/usuario}" th:object="${usuario}" method="post">
+            <input type="hidden" id="id" th:field="*{idUsuario}" required />
+            <label for="email">Email:</label>
+            <input type="email" id="email" th:field="*{email}" required />
+            <br>
+            <br>
+            <label for="nombre">Clave:</label>
+            <input type="password" id="clave" th:field="*{clave}" required/>
+            <br>
+            <br>
+            
+            <label for="nombre">Confirmar clave:</label>
+            <input type="password" id="clave" th:field="*{confirmarClave}" required />
+            <br>
+            <button type="submit">Guardar</button>
+        </form>
+        <br>
+        <a th:href="@{/usuarios}">Volver al listado</a>
+    </body>
+    
+    
+</html>

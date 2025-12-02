@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html xlmns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .mensaje-flotante{
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #f44336;
+                color: White;
+                padding: 12px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: fadeOut 4s ease-in-out forwards;
+                font-weight: bold;
+                font-family: sans-serif;
+            }
+            @keyframes fadeOut{
+                0% {
+                    opacity: 1;
+                }
+                80%{
+                    opacity: 1;
+                }
+                100% {
+                    opacity: 0;
+                    display: none;
+                }
+            }
+            .logout-btn{
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                right: 20px;
+                background-color: #f44336;
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: bold;
+                box-shadow:  0 4px 8px rgba(0,0,0,0.2);
+                transition: background-color 0.3s ease;
+            }
+            .logout-btn:hover{
+                background-color: #d32f2f;
+            }
+            
+            
+            </style>
+        
+    </head>
+    <body>
+        <h1>Bienvenido al sistema</h1>
+        <br>
+        <div th:utext="'<b>Usuario conectado: </b>'+${email}"></div>
+        <!-- Botón de Cerrar Sesión -->
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Cerrar Sesión</button>
+        </form>
+    </body>
+</html>
